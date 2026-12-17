@@ -22,4 +22,4 @@ jobs:
           done
 
       - name: Spiel-Tests (headless, ohne Browser)
-        run: node --test "tag-underground-agitator/tests/*.test.js"
+        run: node --test tag-underground-agitator/tests/*.test.js
