@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax-Check
+        run: |
+          for f in tag-underground-agitator/game.js tag-underground-agitator/levels.js tag-underground-agitator/resources.js; do
+            node --check "$f"
+          done
+
+      - name: Spiel-Tests (headless, ohne Browser)
+        run: node --test "tag-underground-agitator/tests/*.test.js"
