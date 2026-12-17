@@ -1761,6 +1761,7 @@ document.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     keys[k] = true;
     if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+    if (e.repeat) return;
     if (k === 'escape') {
         if (state === 'playing') pauseGame();
         else if (state === 'paused') resumeGame();
