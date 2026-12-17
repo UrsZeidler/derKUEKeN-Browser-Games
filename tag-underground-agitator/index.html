@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+  <meta name="description" content="Du bist ein Untergrund-Agitator in einer überwachten Stadt. Sprühe Symbole an markierte Wände (dashed outline) und erreiche den Ausgang, ohne von der Polizei entdeckt zu werden. Traurige Passanten hellen sich auf, wenn sie an deinen Tags vorbeikommen – das gibt Extrapunkte. Eines der KUEKeN Spiele.">
+  <meta name="keywords" content="game, spaß, spiel, KUEKeN, derKUEKeN,der KUEKeN, politische Partei, Kinderpolitik, Pazifismus, Säkularismus, Gerechtigkeit, ökologische Nachhaltigkeit, Strukturelle Unabgeschlossenheit, Solidarität, Kooperation statt Wettbewerb, universelle Menschenrechte, Postkapitalismus, radikal trivial, 978-3-99501-009-4, kinder verantwortung zukunft, postcapitalism,
+Level 1: Tutorial,
+Level 2: Hinterhof,
+Level 3: Verwaltungsviertel,
+Level 4: Regierungsbezirk,
+Level 5: Kanzleramt">
+
+<title>TAG – Underground Agitator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameContainer">
+  <canvas id="game" width="960" height="640"></canvas>
+  <div id="hud">
+    <div class="hud-item">
+      <div>Ausdauer</div>
+      <div id="stamina-bar"><div id="stamina-fill"></div></div>
+    </div>
+    <div class="hud-item" id="symbols-hud">Symbole: 0/1</div>
+    <div class="hud-item" id="score-hud">Punkte: 0</div>
+  </div>
+  <div id="hint">[E] Sprühen</div>
+  <div id="overlay"></div>
+</div>
+<script src="levels.js"></script>
+<script src="resources.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
