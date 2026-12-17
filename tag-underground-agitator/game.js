@@ -1195,6 +1195,7 @@ function resumeGame() {
     levelStartTime += performance.now() - pausedAt;
     hideOverlay();
     lastTime = performance.now();
+    if (player && player.spraying) startSpraySound();
 }
 
 // =====================================================================
