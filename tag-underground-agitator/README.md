@@ -4,13 +4,7 @@ Ein Stealth-Browserspiel: Du bist ein Untergrund-Agitator in einer überwachten 
 
 ## Starten
 
-Einfach `index.html` im Browser öffnen. Es ist kein Build-Schritt und kein Server nötig – reines HTML, CSS und JavaScript.
-
-> **Fehlende Assets:** Für den vollen Klang und die Symbol-Grafik müssen noch zwei Dateien in diesen Ordner gelegt werden:
-> - `mix.ogg` – Menü-Musik
-> - `Symbol-100mm.svg` – das gesprühte Symbol
->
-> Ohne diese Dateien läuft das Spiel, aber ohne Menü-Musik und ohne Symbol-Grafik auf den besprühten Wänden.
+Einfach `index.html` im Browser öffnen. Es ist kein Build-Schritt und kein Server nötig – reines HTML, CSS und JavaScript. Alle benötigten Assets (`mix.ogg`, `Symbol-100mm.svg`) liegen im Ordner.
 
 ## Steuerung
 
@@ -73,6 +67,8 @@ Alle Balancing-Werte (Tempi, Detektionsschwellen, Reichweiten, Punkte) stehen ze
 | `levels.js` | Level-Definitionen (Karten, Polizei, Passanten) |
 | `resources.js` | Sound-Effekte (Web Audio API), Menü-Musik, Symbol-Grafik |
 | `game.js` | Spiellogik: Parsing, Kollision, Pathfinding, KI, Rendering, Eingabe |
+| `mix.ogg` | Menü-Musik |
+| `Symbol-100mm.svg` | Grafik des gesprühten Symbols |
 
 ## Lizenz
 
