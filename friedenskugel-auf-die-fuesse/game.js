@@ -140,6 +140,8 @@
     }
 
     if (player.x < 0) { player.x = 0; player.vx = 0; }
+    const maxX = levelWidth - player.r * 2;
+    if (player.x > maxX) { player.x = maxX; player.vx = 0; }
 
     // Gegner
     for (const e of enemies) {
@@ -252,7 +254,7 @@
   }
   // ---------- Kopfsteher: läuft auf Händen, Schild an Füßen ----------
   function drawUpsideDownEnemy(e) {
-    const bob  = Math.sin(e.walkT * 10) * 1.5;
+    const bob  = (Math.sin(e.walkT * 10) * 0.5 + 0.5) * 1.5;
     const sway = Math.sin(e.walkT * 5)  * 1.0;
     const rock = Math.sin(e.walkT * 7)  * 0.06;
 
@@ -288,7 +290,7 @@
   }
   // ---------- Auf den Füßen: hält Friedensschild ----------
   function drawPacifiedEnemy(e) {
-    const bob = Math.sin(e.calm * 4) * 1.5;   // sanftes Atmen
+    const bob = (Math.sin(e.calm * 4) * 0.5 + 0.5) * 1.5;
 
     const outline = '#22301f';
     const skin    = '#f2c98a';
