@@ -15,13 +15,19 @@
   addEventListener('keydown', e => {
     keys[e.code] = true;
     if (PREVENT_DEFAULT.includes(e.code)) e.preventDefault();
+    if (mode !== 'play') {
+      if (e.code === 'KeyR') { levelIndex = 0; loadLevel(); }
+      else if (mode === 'levelDone' && (JUMP_KEYS.includes(e.code) || e.code === 'Enter')) { levelIndex++; loadLevel(); }
+      return;
+    }
     if (JUMP_KEYS.includes(e.code)) tryJump();
-    if (e.code === 'KeyR') reset();
+    if (e.code === 'KeyR') loadLevel();
   });
   addEventListener('keyup', e => { keys[e.code] = false; });
 
   // ============ STATE ============
   let platforms, enemies, pacified, total, cam, message, msgTimer;
+  let levelIndex, levelWidth, mode;
 
   const player = { x: 80, y: 0, r: 26, vx: 0, vy: 0, rot: 0, grounded: false, hurt: 0 };
 
@@ -51,9 +57,9 @@
   );
   ARSCHLOCH_IMG.src = ASSET_FILES.arschloch;
   // ============ LEVEL ============
-  function makeEnemy(x, y, sign, peacefulSign) {
+  function makeEnemy(x, ground, sign, peacefulSign) {
     return {
-      x, y,
+      x, y: ground - ENEMY_H,
       w: ENEMY_W, h: ENEMY_H,
       vx: (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 50),
       sign,
@@ -66,36 +72,22 @@
     };
   }
 
-  function reset() {
-    platforms = [
-      { x: -400, y: 470, w: 3000, h: 200 },
-      { x: 260,  y: 370, w: 180,  h: 20  },
-      { x: 560,  y: 290, w: 180,  h: 20  },
-      { x: 880,  y: 360, w: 160,  h: 20  },
-      { x: 1130, y: 260, w: 200,  h: 20  },
-      { x: 1420, y: 380, w: 170,  h: 20  },
-      { x: 1700, y: 300, w: 190,  h: 20  },
-      { x: 2000, y: 400, w: 260,  h: 20  },
-    ];
+  function loadLevel() {
+    const lvl = LEVELS[levelIndex];
 
-    enemies = [
-      makeEnemy(420,  470 - ENEMY_H, 'KRIEG!',          '☮ FRIEDEN'),
-      makeEnemy(700,  290 - ENEMY_H, 'ANTI-ABTREIBUNG', '☮ FÜR FRAUEN'),
-      makeEnemy(950,  360 - ENEMY_H, 'KRIEG!',          '☮ FRIEDEN'),
-      makeEnemy(1200, 260 - ENEMY_H, 'ANTI-ABTREIBUNG', '☮ FÜR FRAUEN'),
-      makeEnemy(1500, 380 - ENEMY_H, 'KINDER EGAL',     '☮ KINDER ZÄHLEN'),
-      makeEnemy(1780, 300 - ENEMY_H, 'PROFIT HEUTE',    '☮ GEMEINWOHL'),
-      makeEnemy(2100, 400 - ENEMY_H, 'KRIEG!',          '☮ FRIEDEN'),
-    ];
+    platforms  = lvl.platforms;
+    levelWidth = Math.max(...platforms.map(p => p.x + p.w));
+    enemies    = lvl.enemies.map(e => makeEnemy(e.x, e.ground, e.sign, e.peacefulSign));
 
     total    = enemies.length;
     pacified = 0;
     cam      = 0;
-    message  = '';
-    msgTimer = 0;
+    message  = lvl.name;
+    msgTimer = 2;
+    mode     = 'play';
 
-    player.x    = 80;
-    player.y    = 470 - player.r * 2;
+    player.x    = lvl.start.x;
+    player.y    = lvl.start.groundY - player.r * 2;
     player.vx   = 0;
     player.vy   = 0;
     player.rot  = 0;
@@ -180,8 +172,12 @@
     if (msgTimer > 0)   { msgTimer -= dt; if (msgTimer <= 0) message = ''; }
 
     // Kamera
-    const target = Math.max(0, Math.min(player.x - W / 2 + player.r, 2600 - W));
+    const target = Math.max(0, Math.min(player.x - W / 2 + player.r, levelWidth - W));
     cam += (target - cam) * Math.min(1, dt * 6);
+
+    if (pacified === total) {
+      mode = levelIndex < LEVELS.length - 1 ? 'levelDone' : 'won';
+    }
   }
 
   // ============ DRAWING ============
@@ -434,16 +430,17 @@
     ctx.restore();
 
     // HUD
+    const hudText = 'Level ' + (levelIndex + 1) + '/' + LEVELS.length + ' · ☮ ' + pacified + ' / ' + total;
     ctx.fillStyle = 'rgba(0,0,0,.55)';
     ctx.beginPath();
-    ctx.roundRect(12, 12, 270, 40, 10);
+    ctx.roundRect(12, 12, 320, 40, 10);
     ctx.fill();
 
     ctx.fillStyle    = '#fff';
     ctx.font         = 'bold 16px Arial';
     ctx.textAlign    = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText('☮ Auf den Füßen: ' + pacified + ' / ' + total, 26, 32);
+    ctx.fillText(hudText, 26, 32);
 
     if (message) {
       ctx.textAlign = 'center';
@@ -457,16 +454,22 @@
       ctx.fillText(message, W / 2, 86);
     }
 
-    if (pacified === total) {
-      ctx.fillStyle = 'rgba(0,0,0,.5)';
-      ctx.fillRect(0, 0, W, H);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fff';
-      ctx.font      = 'bold 40px Arial';
-      ctx.fillText('☮ Alle auf den Füßen! ☮', W / 2, H / 2 - 10);
-      ctx.font      = '18px Arial';
-      ctx.fillText('Drücke R für einen Neustart', W / 2, H / 2 + 30);
+    if (mode === 'levelDone') {
+      overlay('Level ' + (levelIndex + 1) + ' geschafft! ☮', 'Weiter mit Leertaste / ↑');
+    } else if (mode === 'won') {
+      overlay('☮ Alle auf den Füßen! ☮', 'Drücke R für einen Neustart');
     }
+  }
+
+  function overlay(title, sub) {
+    ctx.fillStyle = 'rgba(0,0,0,.5)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff';
+    ctx.font      = 'bold 40px Arial';
+    ctx.fillText(title, W / 2, H / 2 - 10);
+    ctx.font      = '18px Arial';
+    ctx.fillText(sub, W / 2, H / 2 + 30);
   }
 
   // ============ LOOP ============
@@ -474,11 +477,12 @@
   function loop(now) {
     const dt = Math.min((now - last) / 1000, 1 / 30);
     last = now;
-    if (pacified < total) update(dt);
+    if (mode === 'play') update(dt);
     draw();
     requestAnimationFrame(loop);
   }
 
-  reset();
+  levelIndex = 0;
+  loadLevel();
   requestAnimationFrame(loop);
 })();

@@ -52,7 +52,7 @@ function loadGame() {
   sandbox.window = sandbox;
   vm.createContext(sandbox);
 
-  for (const f of ['config.js', 'game.js']) {
+  for (const f of ['levels.js', 'config.js', 'game.js']) {
     const code = fs.readFileSync(path.join(GAME_DIR, f), 'utf8');
     vm.runInContext(code, sandbox, { filename: f });
   }
@@ -86,6 +86,19 @@ test('config.js stellt CONFIG und ASSET_FILES bereit', () => {
   assert.ok(evalIn('CONFIG.JUMP') > 0);
   assert.equal(evalIn('ASSET_FILES.symbol'), 'Symbol-100mm.svg');
   assert.equal(evalIn('ASSET_FILES.arschloch'), 'arschloch.svg');
+});
+
+test('levels.js definiert valide Level', () => {
+  const g = loadGame();
+  const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
+  assert.ok(evalIn('Array.isArray(LEVELS)'));
+  assert.ok(evalIn('LEVELS.length') >= 1);
+  assert.ok(evalIn(
+    'LEVELS.every(l => typeof l.name === "string" && l.start && ' +
+    'Array.isArray(l.platforms) && l.platforms.length > 0 && ' +
+    'Array.isArray(l.enemies) && l.enemies.length > 0 && ' +
+    'l.enemies.every(e => typeof e.sign === "string" && typeof e.peacefulSign === "string" && typeof e.ground === "number"))'
+  ));
 });
 
 test('Spiel lädt und rendert Frames ohne Fehler (Fallback-Grafik)', () => {

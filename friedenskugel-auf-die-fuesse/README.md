@@ -11,15 +11,23 @@ Einfach `index.html` im Browser öffnen. Es ist kein Build-Schritt und kein Serv
 | Taste | Aktion |
 |-------|--------|
 | `←` `→` / `A` `D` | Laufen |
-| `Leertaste` / `↑` / `W` | Springen |
-| `R` | Neustart |
+| `Leertaste` / `↑` / `W` | Springen; nach Level-Abschluss: nächstes Level |
+| `R` | Neustart (aktuelles Level, bzw. ganzes Spiel nach dem Sieg) |
 
 ## Spielprinzip
 
 - **Arschlöcher:** Sie stehen auf dem Kopf, wanken auf den Händen hin und her und halten Schilder mit Parolen hoch (z. B. „KRIEG!").
 - **Auf die Füße stellen:** Springe von oben auf ein Arschloch (du musst dabei fallen). Es klappt auf die Füße um, lächelt und hält ein Friedensschild hoch.
 - **Seitenkontakt:** Berührst du ein Arschloch von der Seite, wirst du zurückgeworfen.
-- **Gewinnen:** Stelle alle Arschlöcher auf die Füße.
+- **Gewinnen:** Stelle in jedem Level alle Arschlöcher auf die Füße. Danach geht es mit Leertaste ins nächste Level; nach dem letzten Level ist das Spiel geschafft.
+
+## Eigenes Level hinzufügen
+
+Level werden als Daten in `levels.js` definiert und einfach als weiteres Objekt an das Array `LEVELS` angehängt:
+
+- `start`: `{ x, groundY }` – Startpunkt der Kugel, `groundY` ist die Oberkante des Bodens darunter
+- `platforms`: Liste von `{ x, y, w, h }` – `h > 40` zeichnet Erdreich mit Gras, kleinere Höhen sind Holzbalken
+- `enemies`: Liste von `{ x, ground, sign, peacefulSign }` – `ground` ist die Oberkante der Plattform, auf der der Kopfsteher läuft; `sign` ist das hochgehaltene Schild, `peacefulSign` das Schild nach dem Auf-die-Füße-Stellen
 
 ## Dateien
 
@@ -27,8 +35,9 @@ Einfach `index.html` im Browser öffnen. Es ist kein Build-Schritt und kein Serv
 |-------|--------|
 | `index.html` | Einstiegspunkt, Canvas und Hilfezeile |
 | `style.css` | Layout des Canvas |
+| `levels.js` | Level-Definitionen (Plattformen, Kopfsteher, Startpunkt) |
 | `config.js` | Physik-Konstanten (`CONFIG`) und Asset-Dateinamen (`ASSET_FILES`) |
-| `game.js` | Spiellogik: Physik, Kollision, Kamera, Gegner, Rendering, Eingabe |
+| `game.js` | Spiellogik: Level-Ladevorgang, Physik, Kollision, Kamera, Gegner, Rendering, Eingabe |
 | `arschloch.svg` | Grafik des Kopfstehers (läuft auf den Händen, Schild an den Füßen) |
 | `Symbol-100mm.svg` | KUEKeN-Symbol auf der Ball-Kugel |
 | `tests/game.test.js` | Headless-Smoke-Tests (`node --test tests/`) |
