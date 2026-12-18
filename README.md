@@ -7,6 +7,7 @@ Sammlung kleiner Browserspiele von [derKUEKeN](https://github.com/UrsZeidler). J
 | Spiel | Beschreibung |
 |-------|--------------|
 | [TAG – Underground Agitator](tag-underground-agitator/) | Stealth-Spiel: Symbole an Wände sprühen und der Polizei entkommen. [Details & Steuerung](tag-underground-agitator/README.md) |
+| [Friedenskugel – Auf die Füße!](friedenskugel-auf-die-fuesse/) | Jump-and-Run: Als KUEKeN-Kugel auf die Kopfsteher springen und sie auf die Füße stellen. [Details & Steuerung](friedenskugel-auf-die-fuesse/README.md) |
 
 ## Ein Spiel starten
 

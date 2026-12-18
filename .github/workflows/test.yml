@@ -17,9 +17,12 @@ jobs:
 
       - name: Syntax-Check
         run: |
-          for f in tag-underground-agitator/game.js tag-underground-agitator/levels.js tag-underground-agitator/resources.js; do
+          for f in tag-underground-agitator/game.js tag-underground-agitator/levels.js tag-underground-agitator/resources.js \
+                   friedenskugel-auf-die-fuesse/config.js friedenskugel-auf-die-fuesse/game.js; do
             node --check "$f"
           done
 
       - name: Spiel-Tests (headless, ohne Browser)
-        run: node --test tag-underground-agitator/tests/*.test.js
+        run: |
+          node --test tag-underground-agitator/tests/*.test.js
+          node --test friedenskugel-auf-die-fuesse/tests/*.test.js
