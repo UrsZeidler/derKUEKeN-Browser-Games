@@ -121,21 +121,22 @@
     player.vy  = Math.min(player.vy + GRAV * dt, MAXFALL);
     player.x  += player.vx * dt;
     player.y  += player.vy * dt;
+    const step = player.vy * dt;
 
     player.rot += (player.vx / player.r) * dt;
     player.grounded = false;
 
-    // Plattform-Kollision
+    // Plattform-Kollision: Landen im Frame des Oberflächenkreuzens erkennen
     const impact = player.vy;
     const px = player.x, pw = player.r * 2, ph = player.r * 2;
     for (const p of platforms) {
       if (aabb(px, player.y, pw, ph, p.x, p.y, p.w, p.h)) {
-        if (player.vy >= 0 && prevBottom <= p.y + 24) {
+        if (player.vy >= 0 && prevBottom <= p.y + step) {
           player.y        = p.y - ph;
           player.vy       = 0;
           player.grounded = true;
           if (impact > 250) Sound.boing(impact / MAXFALL);
-        } else if (prevBottom > p.y + 24) {
+        } else if (prevBottom > p.y + step) {
           if (px + pw / 2 < p.x + p.w / 2) player.x = p.x - pw;
           else                             player.x = p.x + p.w;
         }
