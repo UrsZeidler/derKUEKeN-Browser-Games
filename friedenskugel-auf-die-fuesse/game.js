@@ -252,18 +252,21 @@
   }
   // ---------- Kopfsteher: läuft auf Händen, Schild an Füßen ----------
   function drawUpsideDownEnemy(e) {
-    // Wackel-Animation: Bob (vertikal) + Sway (horizontal)
     const bob  = Math.sin(e.walkT * 10) * 1.5;
     const sway = Math.sin(e.walkT * 5)  * 1.0;
+    const rock = Math.sin(e.walkT * 7)  * 0.06;
+
+    const cx    = e.x + e.w / 2 + sway;
+    const baseY = e.y + e.h + bob;
+
+    ctx.save();
+    ctx.translate(cx, baseY);
+    ctx.rotate(rock);
 
     const img = ARSCHLOCH_IMGS[e.img] || ARSCHLOCH_IMGS[0];
     if (img && img.complete && img.naturalWidth > 0) {
-      // SVG füllt exakt die Enemy-Box (44 × 100)
-      ctx.drawImage(img, e.x + sway, e.y + bob, e.w, e.h);
+      ctx.drawImage(img, -e.w / 2, -e.h, e.w, e.h);
     } else {
-      // Fallback, bis das SVG geladen ist: einfacher Kopfsteher
-      ctx.save();
-      ctx.translate(e.x + e.w / 2, e.y + e.h);
       ctx.fillStyle = '#6a3a3b';
       ctx.beginPath();
       ctx.roundRect(-14, -70, 28, 56, 6);
@@ -272,14 +275,16 @@
       ctx.beginPath();
       ctx.arc(0, -12, 11, 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
-      return;
     }
+    ctx.restore();
 
-    // Schild – von Füßen gehalten, oben an der Enemy-Box
-    const signX = e.x + e.w / 2 + sway;
-    const signY = e.y + 5 + bob;
-    drawSign(signX, signY, e.sign, { upsideDown: true });
+    // Schild – von Füßen gehalten, oben an der Enemy-Box, schwingt gegenläufig
+    const signRock = Math.sin(e.walkT * 7 + 1.2) * 0.14;
+    ctx.save();
+    ctx.translate(cx, e.y + 5 + bob);
+    ctx.rotate(signRock);
+    drawSign(0, 0, e.sign, { upsideDown: true });
+    ctx.restore();
   }
   // ---------- Auf den Füßen: hält Friedensschild ----------
   function drawPacifiedEnemy(e) {

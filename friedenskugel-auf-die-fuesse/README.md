@@ -16,7 +16,7 @@ Einfach `index.html` im Browser öffnen. Es ist kein Build-Schritt und kein Serv
 
 ## Spielprinzip
 
-- **Arschlöcher:** Sie stehen auf dem Kopf, wanken auf den Händen hin und her und halten Schilder mit Parolen hoch (z. B. „KRIEG!").
+- **Arschlöcher:** Sie stehen auf dem Kopf, schaukeln und zittern auf den Händen (vor Anstrengung) und halten Schilder mit Parolen hoch (5 Grafik-Varianten, wählbar per `img` im Level) (z. B. „KRIEG!").
 - **Auf die Füße stellen:** Springe von oben auf ein Arschloch (du musst dabei fallen). Es klappt auf die Füße um, lächelt und hält ein Friedensschild hoch.
 - **Seitenkontakt:** Berührst du ein Arschloch von der Seite, wirst du zurückgeworfen.
 - **Gewinnen:** Stelle in jedem Level alle Arschlöcher auf die Füße. Danach geht es mit Leertaste ins nächste Level; nach dem letzten Level ist das Spiel geschafft.

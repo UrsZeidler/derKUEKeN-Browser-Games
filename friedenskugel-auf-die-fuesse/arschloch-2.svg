@@ -19,84 +19,84 @@
   </defs>
 
   <g stroke="#1a2438" stroke-linejoin="round">
-    <!-- BEINE (nach oben) -->
-    <g stroke-width="3" fill="none" stroke-linecap="round">
-      <path d="M 42 42 Q 39 22 38 10"/>
-      <path d="M 58 42 Q 61 22 62 10"/>
+    <!-- BEINE (gerade nach oben) -->
+    <g stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M 43 52 L 39 8"/>
+      <path d="M 57 52 L 61 8"/>
     </g>
 
     <!-- FÜSSE (greifen Schild) -->
     <g fill="url(#skin)" stroke-width="2.5">
-      <ellipse cx="38" cy="8" rx="6" ry="4"/>
-      <ellipse cx="62" cy="8" rx="6" ry="4"/>
-      <path d="M 33 6 Q 32 4 33 2 M 37 4 Q 36 2 37 0 M 41 5 L 41 3"
+      <ellipse cx="39" cy="7" rx="6" ry="4"/>
+      <ellipse cx="61" cy="7" rx="6" ry="4"/>
+      <path d="M 34 6 L 33 2 M 38 4 L 37 1 M 42 5 L 42 2"
             stroke-width="1.3" fill="none" stroke-linecap="round"/>
-      <path d="M 67 6 Q 68 4 67 2 M 63 4 Q 64 2 63 0 M 59 5 L 59 3"
+      <path d="M 66 6 L 67 2 M 62 4 L 63 1 M 58 5 L 58 2"
             stroke-width="1.3" fill="none" stroke-linecap="round"/>
     </g>
 
     <!-- ARSCH (oben am Torso) -->
     <g>
-      <ellipse cx="42" cy="48" rx="12" ry="13" fill="url(#butt)" stroke-width="2.5"/>
-      <ellipse cx="58" cy="48" rx="12" ry="13" fill="url(#butt)" stroke-width="2.5"/>
-      <path d="M 50 36 Q 49 48 50 61" fill="none" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="50" cy="51" rx="3.5" ry="4.5" fill="#0a1020" stroke="none"/>
+      <ellipse cx="42" cy="50" rx="12" ry="12" fill="url(#butt)" stroke-width="2.5"/>
+      <ellipse cx="58" cy="50" rx="12" ry="12" fill="url(#butt)" stroke-width="2.5"/>
+      <path d="M 50 40 Q 49 50 50 61" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="52" rx="3.5" ry="4.5" fill="#0a1020" stroke="none"/>
     </g>
 
     <!-- TORSO -->
-    <path d="M 34 60 Q 30 80 33 102 L 67 102 Q 70 80 66 60 Z"
+    <path d="M 35 62 Q 31 84 34 106 L 66 106 Q 69 84 65 62 Z"
           fill="url(#body)" stroke-width="2.5"/>
-    <path d="M 40 68 Q 50 74 60 68" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
-    <path d="M 38 82 Q 50 88 62 82" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
+    <path d="M 40 72 Q 50 78 60 72" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
+    <path d="M 38 88 Q 50 94 62 88" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
 
     <!-- SCHULTERN -->
-    <ellipse cx="34" cy="102" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
-    <ellipse cx="66" cy="102" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
+    <ellipse cx="34" cy="106" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
+    <ellipse cx="66" cy="106" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
 
-    <!-- ARME -->
+    <!-- ARME (gerade zum Boden) -->
     <g stroke-width="3.5" fill="none" stroke-linecap="round">
-      <path d="M 30 104 Q 24 130 20 150"/>
-      <path d="M 70 104 Q 76 130 80 150"/>
+      <path d="M 32 108 L 24 152"/>
+      <path d="M 68 108 L 76 152"/>
     </g>
 
     <!-- HÄNDE (am Boden) -->
     <g fill="url(#skin)" stroke-width="2.5">
-      <ellipse cx="18" cy="152" rx="7" ry="5"/>
-      <ellipse cx="82" cy="152" rx="7" ry="5"/>
-      <path d="M 12 153 L 10 157 M 16 154 L 15 158 M 20 154 L 20 158 M 24 153 L 25 157"
+      <ellipse cx="23" cy="154" rx="7" ry="5"/>
+      <ellipse cx="77" cy="154" rx="7" ry="5"/>
+      <path d="M 17 155 L 15 159 M 21 156 L 20 160 M 25 156 L 25 160 M 29 155 L 30 159"
             stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <path d="M 88 153 L 90 157 M 84 154 L 85 158 M 80 154 L 80 158 M 76 153 L 75 157"
+      <path d="M 83 155 L 85 159 M 79 156 L 80 160 M 75 156 L 75 160 M 71 155 L 70 159"
             stroke-width="1.5" fill="none" stroke-linecap="round"/>
     </g>
 
     <!-- HALS -->
-    <path d="M 46 102 Q 50 114 54 102" fill="url(#skin)" stroke-width="2.5"/>
+    <path d="M 46 106 Q 50 118 54 106" fill="url(#skin)" stroke-width="2.5"/>
 
     <!-- KOPF (rot, hängt nach unten) mit SONNENBRILLE -->
     <g>
-      <circle cx="50" cy="122" r="11" fill="url(#head)" stroke-width="2.5"/>
+      <circle cx="50" cy="126" r="11" fill="url(#head)" stroke-width="2.5"/>
 
       <!-- Drucklinien -->
       <g stroke="#801010" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85">
-        <path d="M 38 118 Q 36 116 34 117"/>
-        <path d="M 62 118 Q 64 116 66 117"/>
+        <path d="M 38 122 Q 36 120 34 121"/>
+        <path d="M 62 122 Q 64 120 66 121"/>
       </g>
 
       <!-- wütende Brauen -->
-      <g stroke="#31191a" stroke-width="1.6" stroke-linecap="round">
-        <path d="M 41 119 L 48 122"/>
-        <path d="M 59 119 L 52 122"/>
+      <g stroke="#1a2438" stroke-width="1.6" stroke-linecap="round">
+        <path d="M 41 123 L 48 126"/>
+        <path d="M 59 123 L 52 126"/>
       </g>
 
       <!-- Sonnenbrille -->
       <g fill="#101018" stroke-width="1">
-        <rect x="40" y="122" width="8" height="6" rx="2"/>
-        <rect x="52" y="122" width="8" height="6" rx="2"/>
-        <path d="M 48 124 L 52 124" fill="none"/>
+        <rect x="40" y="126" width="8" height="6" rx="2"/>
+        <rect x="52" y="126" width="8" height="6" rx="2"/>
+        <path d="M 48 128 L 52 128" fill="none"/>
       </g>
 
       <!-- U-MUND -->
-      <path d="M 44 115 Q 50 121 56 115" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 44 119 Q 50 125 56 119" fill="none" stroke-width="2.2" stroke-linecap="round"/>
     </g>
   </g>
 </svg>
