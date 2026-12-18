@@ -19,25 +19,52 @@ const Sound = (() => {
     return ctx;
   }
 
-  // "Boing": perkussiver Anschlag (8 ms) + abfallende Frequenz,
-  // Lautstärke und Startpitch hängen vom Aufprall ab (0–1)
+  function env(gain, peak, attack, decay, t) {
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(peak, t + attack);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+  }
+
+  // "Boing": Square-Welle durch Lowpass, Frequenz fällt kurz ab (0–1 = Aufprall)
   function boing(impact = 1) {
     const c = ensure();
     if (!c) return;
     const t = c.currentTime;
     const k = Math.max(0, Math.min(1, impact));
+
     const osc = c.createOscillator();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(420 + k * 300, t);
+    osc.frequency.exponentialRampToValueAtTime(70, t + 0.14);
+
+    const filt = c.createBiquadFilter();
+    filt.type = 'lowpass';
+    filt.frequency.value = 1500;
+
     const gain = c.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(340 + k * 260, t);
-    osc.frequency.exponentialRampToValueAtTime(55, t + 0.12);
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.exponentialRampToValueAtTime(Math.min(0.3, 0.08 + k * 0.22), t + 0.008);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    osc.connect(gain).connect(c.destination);
+    env(gain, Math.min(0.22, 0.07 + k * 0.15), 0.006, 0.22, t);
+
+    osc.connect(filt).connect(gain).connect(c.destination);
     osc.start(t);
-    osc.stop(t + 0.2);
+    osc.stop(t + 0.25);
   }
 
-  return { ensure, boing };
+  // "Pling": kleine Glocke aus zwei Sinus-Tönen mit langem Ausklang
+  function pling() {
+    const c = ensure();
+    if (!c) return;
+    const t = c.currentTime;
+    [[1046.5, 0.22], [1568, 0.1]].forEach(([f, peak]) => {
+      const osc = c.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = f;
+      const gain = c.createGain();
+      env(gain, peak, 0.005, 0.45, t);
+      osc.connect(gain).connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.5);
+    });
+  }
+
+  return { ensure, boing, pling };
 })();

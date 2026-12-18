@@ -38,6 +38,20 @@ function loadGame() {
     addEventListener: () => {},
   };
 
+  class FakeParam {
+    constructor() { this.value = 0; }
+    setValueAtTime() {}
+    exponentialRampToValueAtTime() {}
+    linearRampToValueAtTime() {}
+  }
+  class FakeAudioContext {
+    constructor() { this.state = 'running'; this.currentTime = 0; this.destination = {}; }
+    resume() { return Promise.resolve(); }
+    createOscillator() { return { type: '', frequency: new FakeParam(), connect: (n) => n, start: () => {}, stop: () => {} }; }
+    createGain() { return { gain: new FakeParam(), connect: (n) => n }; }
+    createBiquadFilter() { return { type: '', frequency: new FakeParam(), Q: new FakeParam(), connect: (n) => n }; }
+  }
+
   const sandbox = {
     console,
     performance: { now: () => simTime },
@@ -48,6 +62,7 @@ function loadGame() {
       constructor() { this.complete = false; this.naturalWidth = 0; }
       set src(v) { /* im Test nie geladen – Fallback-Rendering greift */ }
     },
+    AudioContext: FakeAudioContext,
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
@@ -129,12 +144,15 @@ test('jeder Kopfsteher steht auf einer Plattform seines Levels', () => {
   ));
 });
 
-test('Sound.boing läuft ohne AudioContext (Headless) fehlerfrei durch', () => {
+test('Sound boing/pling laufen mit Fake-AudioContext fehlerfrei durch', () => {
   const g = loadGame();
   const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
   assert.equal(evalIn('typeof Sound.boing'), 'function');
+  assert.equal(evalIn('typeof Sound.pling'), 'function');
+  assert.ok(evalIn('Sound.ensure() !== null'));
   assert.doesNotThrow(() => evalIn('Sound.boing(1)'));
-  assert.doesNotThrow(() => evalIn('Sound.ensure()'));
+  assert.doesNotThrow(() => evalIn('Sound.boing(0)'));
+  assert.doesNotThrow(() => evalIn('Sound.pling()'));
 });
 
 test('Spiel lädt und rendert Frames ohne Fehler (Fallback-Grafik)', () => {

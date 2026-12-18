@@ -166,6 +166,7 @@
           pacified++;
           player.vy = -JUMP * 0.6;
           Sound.boing(0.7);
+          Sound.pling();
           message   = 'Auf die Füße gestellt! ☮';
           msgTimer  = 1.6;
         } else if (player.hurt <= 0) {
