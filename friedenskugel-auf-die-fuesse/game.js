@@ -46,18 +46,19 @@
   BALL_IMG.src = ASSET_FILES.symbol;
 
   
-  // ---------- Arschloch-SVG ----------
-  const ARSCHLOCH_IMG = new Image();
-  ARSCHLOCH_IMG.onload = () => console.log(
-    `${ASSET_FILES.arschloch} geladen: ${ARSCHLOCH_IMG.naturalWidth} × ${ARSCHLOCH_IMG.naturalHeight}`
-  );
-  ARSCHLOCH_IMG.onerror = () => console.error(
-    `${ASSET_FILES.arschloch} konnte nicht geladen werden! ` +
-    'Prüfe, ob die Datei im gleichen Ordner wie index.html liegt.'
-  );
-  ARSCHLOCH_IMG.src = ASSET_FILES.arschloch;
+  // ---------- Arschloch-SVGs ----------
+  const ARSCHLOCH_IMGS = ASSET_FILES.arschlocher.map(src => {
+    const img = new Image();
+    img.onload = () => console.log(`${src} geladen: ${img.naturalWidth} × ${img.naturalHeight}`);
+    img.onerror = () => console.error(
+      `${src} konnte nicht geladen werden! ` +
+      'Prüfe, ob die Datei im gleichen Ordner wie index.html liegt.'
+    );
+    img.src = src;
+    return img;
+  });
   // ============ LEVEL ============
-  function makeEnemy(x, ground, sign, peacefulSign) {
+  function makeEnemy(x, ground, sign, peacefulSign, img) {
     const p = platforms.find(pl => pl.y === ground);
     const range = 160;
     return {
@@ -66,6 +67,7 @@
       vx: (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 50),
       sign,
       peacefulSign,
+      img: img || 0,
       pacified: false,
       calm: 0,
       walkT: Math.random() * 6,
@@ -79,7 +81,7 @@
 
     platforms  = lvl.platforms;
     levelWidth = Math.max(...platforms.map(p => p.x + p.w));
-    enemies    = lvl.enemies.map(e => makeEnemy(e.x, e.ground, e.sign, e.peacefulSign));
+    enemies    = lvl.enemies.map(e => makeEnemy(e.x, e.ground, e.sign, e.peacefulSign, e.img));
 
     total    = enemies.length;
     pacified = 0;
@@ -254,9 +256,10 @@
     const bob  = Math.sin(e.walkT * 10) * 1.5;
     const sway = Math.sin(e.walkT * 5)  * 1.0;
 
-    if (ARSCHLOCH_IMG.complete && ARSCHLOCH_IMG.naturalWidth > 0) {
+    const img = ARSCHLOCH_IMGS[e.img] || ARSCHLOCH_IMGS[0];
+    if (img && img.complete && img.naturalWidth > 0) {
       // SVG füllt exakt die Enemy-Box (44 × 100)
-      ctx.drawImage(ARSCHLOCH_IMG, e.x + sway, e.y + bob, e.w, e.h);
+      ctx.drawImage(img, e.x + sway, e.y + bob, e.w, e.h);
     } else {
       // Fallback, bis das SVG geladen ist: einfacher Kopfsteher
       ctx.save();

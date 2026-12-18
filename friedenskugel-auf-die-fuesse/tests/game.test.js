@@ -85,7 +85,26 @@ test('config.js stellt CONFIG und ASSET_FILES bereit', () => {
   assert.ok(evalIn('CONFIG.GRAV') > 0);
   assert.ok(evalIn('CONFIG.JUMP') > 0);
   assert.equal(evalIn('ASSET_FILES.symbol'), 'Symbol-100mm.svg');
-  assert.equal(evalIn('ASSET_FILES.arschloch'), 'arschloch.svg');
+  assert.ok(evalIn('Array.isArray(ASSET_FILES.arschlocher)'));
+  assert.ok(evalIn('ASSET_FILES.arschlocher.length') >= 5);
+});
+
+test('alle Asset-Dateien existieren im Spielordner', () => {
+  const g = loadGame();
+  const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
+  const files = [evalIn('ASSET_FILES.symbol'), ...evalIn('ASSET_FILES.arschlocher')];
+  for (const f of files) {
+    assert.ok(fs.existsSync(path.join(GAME_DIR, f)), f + ' fehlt im Spielordner');
+  }
+});
+
+test('jeder Level-Gegner nutzt eine vorhandene Grafik-Variante', () => {
+  const g = loadGame();
+  const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
+  assert.ok(evalIn(
+    'LEVELS.every(l => l.enemies.every(e => ' +
+    '(e.img === undefined || (e.img >= 0 && e.img < ASSET_FILES.arschlocher.length))))'
+  ));
 });
 
 test('levels.js definiert valide Level', () => {

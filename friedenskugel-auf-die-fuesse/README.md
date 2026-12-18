@@ -27,7 +27,7 @@ Level werden als Daten in `levels.js` definiert und einfach als weiteres Objekt 
 
 - `start`: `{ x, groundY }` – Startpunkt der Kugel, `groundY` ist die Oberkante des Bodens darunter
 - `platforms`: Liste von `{ x, y, w, h }` – `h > 40` zeichnet Erdreich mit Gras, kleinere Höhen sind Holzbalken
-- `enemies`: Liste von `{ x, ground, sign, peacefulSign }` – `ground` ist die Oberkante der Plattform, auf der der Kopfsteher läuft; `sign` ist das hochgehaltene Schild, `peacefulSign` das Schild nach dem Auf-die-Füße-Stellen
+- `enemies`: Liste von `{ x, ground, sign, peacefulSign, img }` – `ground` ist die Oberkante der Plattform, auf der der Kopfsteher läuft; `sign` ist das hochgehaltene Schild, `peacefulSign` das Schild nach dem Auf-die-Füße-Stellen; `img` (optional) wählt die Grafik-Variante aus `ASSET_FILES.arschlocher` in `config.js`
 
 ## Dateien
 
@@ -38,7 +38,7 @@ Level werden als Daten in `levels.js` definiert und einfach als weiteres Objekt 
 | `levels.js` | Level-Definitionen (Plattformen, Kopfsteher, Startpunkt) |
 | `config.js` | Physik-Konstanten (`CONFIG`) und Asset-Dateinamen (`ASSET_FILES`) |
 | `game.js` | Spiellogik: Level-Ladevorgang, Physik, Kollision, Kamera, Gegner, Rendering, Eingabe |
-| `arschloch.svg` | Grafik des Kopfstehers (läuft auf den Händen, Schild an den Füßen) |
+| `arschloch.svg` … `arschloch-5.svg` | 5 Grafik-Varianten der Kopfsteher (laufen auf den Händen, Schild an den Füßen) |
 | `Symbol-100mm.svg` | KUEKeN-Symbol auf der Ball-Kugel |
 | `tests/game.test.js` | Headless-Smoke-Tests (`node --test tests/`) |
 

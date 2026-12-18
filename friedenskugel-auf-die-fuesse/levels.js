@@ -6,9 +6,10 @@
 //   start     : Start der Kugel { x, groundY } – groundY ist die
 //               Oberkante des Bodens unter dem Startpunkt
 //   platforms : [{ x, y, w, h }] – h > 40 = Erdreich mit Gras, sonst Balken
-//   enemies   : [{ x, ground, sign, peacefulSign }]
+//   enemies   : [{ x, ground, sign, peacefulSign, img }]
 //               ground = Oberkante der Plattform, auf der der Kopfsteher
 //               steht; y ergibt sich daraus in game.js
+//               img = optionaler Index in ASSET_FILES.arschlocher (Default 0)
 //
 // Neues Level einfach als weiteres Objekt an LEVELS anhängen.
 // =====================================================================
@@ -28,13 +29,13 @@ const LEVELS = [
       { x: 2000, y: 400, w: 260,  h: 20  },
     ],
     enemies: [
-      { x: 420,  ground: 470, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN' },
-      { x: 700,  ground: 290, sign: 'ANTI-ABTREIBUNG', peacefulSign: '☮ FÜR FRAUEN' },
-      { x: 950,  ground: 360, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN' },
-      { x: 1200, ground: 260, sign: 'ANTI-ABTREIBUNG', peacefulSign: '☮ FÜR FRAUEN' },
-      { x: 1500, ground: 380, sign: 'KINDER EGAL',     peacefulSign: '☮ KINDER ZÄHLEN' },
-      { x: 1780, ground: 300, sign: 'PROFIT HEUTE',    peacefulSign: '☮ GEMEINWOHL' },
-      { x: 2100, ground: 400, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN' },
+      { x: 420,  ground: 470, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN',      img: 0 },
+      { x: 700,  ground: 290, sign: 'ANTI-ABTREIBUNG', peacefulSign: '☮ FÜR FRAUEN',   img: 1 },
+      { x: 950,  ground: 360, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN',      img: 2 },
+      { x: 1200, ground: 260, sign: 'ANTI-ABTREIBUNG', peacefulSign: '☮ FÜR FRAUEN',   img: 3 },
+      { x: 1500, ground: 380, sign: 'KINDER EGAL',     peacefulSign: '☮ KINDER ZÄHLEN', img: 4 },
+      { x: 1780, ground: 300, sign: 'PROFIT HEUTE',    peacefulSign: '☮ GEMEINWOHL',    img: 1 },
+      { x: 2100, ground: 400, sign: 'KRIEG!',          peacefulSign: '☮ FRIEDEN',      img: 3 },
     ],
   },
   {
@@ -48,10 +49,10 @@ const LEVELS = [
       { x: 1260, y: 290, w: 180,  h: 20  },
     ],
     enemies: [
-      { x: 380,  ground: 480, sign: 'KRIEG!',       peacefulSign: '☮ FRIEDEN' },
-      { x: 660,  ground: 300, sign: 'PROFIT HEUTE', peacefulSign: '☮ GEMEINWOHL' },
-      { x: 1000, ground: 390, sign: 'KINDER EGAL',  peacefulSign: '☮ KINDER ZÄHLEN' },
-      { x: 1300, ground: 290, sign: 'KRIEG!',       peacefulSign: '☮ FRIEDEN' },
+      { x: 380,  ground: 480, sign: 'KRIEG!',       peacefulSign: '☮ FRIEDEN',      img: 2 },
+      { x: 660,  ground: 300, sign: 'PROFIT HEUTE', peacefulSign: '☮ GEMEINWOHL',    img: 4 },
+      { x: 1000, ground: 390, sign: 'KINDER EGAL',  peacefulSign: '☮ KINDER ZÄHLEN', img: 0 },
+      { x: 1300, ground: 290, sign: 'KRIEG!',       peacefulSign: '☮ FRIEDEN',      img: 1 },
     ],
   },
 ];

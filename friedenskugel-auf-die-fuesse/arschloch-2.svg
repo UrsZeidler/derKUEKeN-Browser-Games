@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 160" width="100" height="160">
+  <defs>
+    <radialGradient id="skin" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f5c080"/>
+      <stop offset="100%" stop-color="#c88030"/>
+    </radialGradient>
+    <radialGradient id="body" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#7a90c0"/>
+      <stop offset="100%" stop-color="#3a4a75"/>
+    </radialGradient>
+    <radialGradient id="head" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#f07070"/>
+      <stop offset="100%" stop-color="#a81818"/>
+    </radialGradient>
+    <radialGradient id="butt" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#7a90c0"/>
+      <stop offset="100%" stop-color="#32406a"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke="#1a2438" stroke-linejoin="round">
+    <!-- BEINE (nach oben) -->
+    <g stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M 42 42 Q 39 22 38 10"/>
+      <path d="M 58 42 Q 61 22 62 10"/>
+    </g>
+
+    <!-- FÜSSE (greifen Schild) -->
+    <g fill="url(#skin)" stroke-width="2.5">
+      <ellipse cx="38" cy="8" rx="6" ry="4"/>
+      <ellipse cx="62" cy="8" rx="6" ry="4"/>
+      <path d="M 33 6 Q 32 4 33 2 M 37 4 Q 36 2 37 0 M 41 5 L 41 3"
+            stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M 67 6 Q 68 4 67 2 M 63 4 Q 64 2 63 0 M 59 5 L 59 3"
+            stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- ARSCH (oben am Torso) -->
+    <g>
+      <ellipse cx="42" cy="48" rx="12" ry="13" fill="url(#butt)" stroke-width="2.5"/>
+      <ellipse cx="58" cy="48" rx="12" ry="13" fill="url(#butt)" stroke-width="2.5"/>
+      <path d="M 50 36 Q 49 48 50 61" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="50" cy="51" rx="3.5" ry="4.5" fill="#0a1020" stroke="none"/>
+    </g>
+
+    <!-- TORSO -->
+    <path d="M 34 60 Q 30 80 33 102 L 67 102 Q 70 80 66 60 Z"
+          fill="url(#body)" stroke-width="2.5"/>
+    <path d="M 40 68 Q 50 74 60 68" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
+    <path d="M 38 82 Q 50 88 62 82" fill="none" stroke="#2c3a5e" stroke-width="1.2" opacity="0.5"/>
+
+    <!-- SCHULTERN -->
+    <ellipse cx="34" cy="102" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
+    <ellipse cx="66" cy="102" rx="8" ry="7" fill="url(#body)" stroke-width="2.5"/>
+
+    <!-- ARME -->
+    <g stroke-width="3.5" fill="none" stroke-linecap="round">
+      <path d="M 30 104 Q 24 130 20 150"/>
+      <path d="M 70 104 Q 76 130 80 150"/>
+    </g>
+
+    <!-- HÄNDE (am Boden) -->
+    <g fill="url(#skin)" stroke-width="2.5">
+      <ellipse cx="18" cy="152" rx="7" ry="5"/>
+      <ellipse cx="82" cy="152" rx="7" ry="5"/>
+      <path d="M 12 153 L 10 157 M 16 154 L 15 158 M 20 154 L 20 158 M 24 153 L 25 157"
+            stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M 88 153 L 90 157 M 84 154 L 85 158 M 80 154 L 80 158 M 76 153 L 75 157"
+            stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- HALS -->
+    <path d="M 46 102 Q 50 114 54 102" fill="url(#skin)" stroke-width="2.5"/>
+
+    <!-- KOPF (rot, hängt nach unten) mit SONNENBRILLE -->
+    <g>
+      <circle cx="50" cy="122" r="11" fill="url(#head)" stroke-width="2.5"/>
+
+      <!-- Drucklinien -->
+      <g stroke="#801010" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85">
+        <path d="M 38 118 Q 36 116 34 117"/>
+        <path d="M 62 118 Q 64 116 66 117"/>
+      </g>
+
+      <!-- wütende Brauen -->
+      <g stroke="#31191a" stroke-width="1.6" stroke-linecap="round">
+        <path d="M 41 119 L 48 122"/>
+        <path d="M 59 119 L 52 122"/>
+      </g>
+
+      <!-- Sonnenbrille -->
+      <g fill="#101018" stroke-width="1">
+        <rect x="40" y="122" width="8" height="6" rx="2"/>
+        <rect x="52" y="122" width="8" height="6" rx="2"/>
+        <path d="M 48 124 L 52 124" fill="none"/>
+      </g>
+
+      <!-- U-MUND -->
+      <path d="M 44 115 Q 50 121 56 115" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
