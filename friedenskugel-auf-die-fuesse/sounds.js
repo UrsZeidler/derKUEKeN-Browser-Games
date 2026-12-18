@@ -19,21 +19,24 @@ const Sound = (() => {
     return ctx;
   }
 
-  // "Boing": Frequenz fällt ab, Lautstärke hängt vom Aufprall ab (0–1)
+  // "Boing": perkussiver Anschlag (8 ms) + abfallende Frequenz,
+  // Lautstärke und Startpitch hängen vom Aufprall ab (0–1)
   function boing(impact = 1) {
     const c = ensure();
     if (!c) return;
     const t = c.currentTime;
+    const k = Math.max(0, Math.min(1, impact));
     const osc = c.createOscillator();
     const gain = c.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(280 + impact * 220, t);
-    osc.frequency.exponentialRampToValueAtTime(60, t + 0.18);
-    gain.gain.setValueAtTime(Math.min(0.25, 0.06 + impact * 0.19), t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(340 + k * 260, t);
+    osc.frequency.exponentialRampToValueAtTime(55, t + 0.12);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(Math.min(0.3, 0.08 + k * 0.22), t + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
     osc.connect(gain).connect(c.destination);
     osc.start(t);
-    osc.stop(t + 0.25);
+    osc.stop(t + 0.2);
   }
 
   return { ensure, boing };

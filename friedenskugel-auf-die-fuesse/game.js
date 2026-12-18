@@ -135,7 +135,7 @@
           player.y        = p.y - ph;
           player.vy       = 0;
           player.grounded = true;
-          if (impact > 250) Sound.boing(impact / MAXFALL);
+          if (impact > 80) Sound.boing(impact / MAXFALL);
         } else if (prevBottom > p.y + step) {
           if (px + pw / 2 < p.x + p.w / 2) player.x = p.x - pw;
           else                             player.x = p.x + p.w;
@@ -158,7 +158,7 @@
 
       if (aabb(px, player.y, pw, ph, e.x, e.y, e.w, e.h)) {
         const falling = player.vy > 120;
-        const above   = prevBottom <= e.y + 18;
+        const above   = prevBottom <= e.y + step;
 
         if (falling && above) {
           // Auf die Füße stellen!
