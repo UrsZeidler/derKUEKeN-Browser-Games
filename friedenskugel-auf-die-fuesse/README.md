@@ -37,6 +37,7 @@ Level werden als Daten in `levels.js` definiert und einfach als weiteres Objekt 
 | `style.css` | Layout des Canvas |
 | `levels.js` | Level-Definitionen (Plattformen, Kopfsteher, Startpunkt) |
 | `config.js` | Physik-Konstanten (`CONFIG`) und Asset-Dateinamen (`ASSET_FILES`) |
+| `sounds.js` | Soundeffekte per Web Audio API (Boing beim Aufprall der Kugel), ohne Audiodateien |
 | `game.js` | Spiellogik: Level-Ladevorgang, Physik, Kollision, Kamera, Gegner, Rendering, Eingabe |
 | `arschloch.svg` … `arschloch-5.svg` | 5 Grafik-Varianten der Kopfsteher (laufen auf den Händen, Schild an den Füßen) |
 | `Symbol-100mm.svg` | KUEKeN-Symbol auf der Ball-Kugel |

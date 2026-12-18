@@ -13,6 +13,7 @@
   const PREVENT_DEFAULT = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 
   addEventListener('keydown', e => {
+    Sound.ensure();
     keys[e.code] = true;
     if (PREVENT_DEFAULT.includes(e.code)) e.preventDefault();
     if (mode !== 'play') {
@@ -125,6 +126,7 @@
     player.grounded = false;
 
     // Plattform-Kollision
+    const impact = player.vy;
     const px = player.x, pw = player.r * 2, ph = player.r * 2;
     for (const p of platforms) {
       if (aabb(px, player.y, pw, ph, p.x, p.y, p.w, p.h)) {
@@ -132,6 +134,7 @@
           player.y        = p.y - ph;
           player.vy       = 0;
           player.grounded = true;
+          if (impact > 250) Sound.boing(impact / MAXFALL);
         } else if (prevBottom > p.y + 24) {
           if (px + pw / 2 < p.x + p.w / 2) player.x = p.x - pw;
           else                             player.x = p.x + p.w;
@@ -161,6 +164,7 @@
           e.pacified = true;
           pacified++;
           player.vy = -JUMP * 0.6;
+          Sound.boing(0.7);
           message   = 'Auf die Füße gestellt! ☮';
           msgTimer  = 1.6;
         } else if (player.hurt <= 0) {

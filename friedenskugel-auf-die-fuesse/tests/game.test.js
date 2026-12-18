@@ -52,7 +52,7 @@ function loadGame() {
   sandbox.window = sandbox;
   vm.createContext(sandbox);
 
-  for (const f of ['levels.js', 'config.js', 'game.js']) {
+  for (const f of ['levels.js', 'config.js', 'sounds.js', 'game.js']) {
     const code = fs.readFileSync(path.join(GAME_DIR, f), 'utf8');
     vm.runInContext(code, sandbox, { filename: f });
   }
@@ -127,6 +127,14 @@ test('jeder Kopfsteher steht auf einer Plattform seines Levels', () => {
     'LEVELS.every(l => l.enemies.every(e => ' +
     'l.platforms.some(p => p.y === e.ground && e.x >= p.x && e.x <= p.x + p.w)))'
   ));
+});
+
+test('Sound.boing läuft ohne AudioContext (Headless) fehlerfrei durch', () => {
+  const g = loadGame();
+  const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
+  assert.equal(evalIn('typeof Sound.boing'), 'function');
+  assert.doesNotThrow(() => evalIn('Sound.boing(1)'));
+  assert.doesNotThrow(() => evalIn('Sound.ensure()'));
 });
 
 test('Spiel lädt und rendert Frames ohne Fehler (Fallback-Grafik)', () => {

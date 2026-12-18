@@ -18,7 +18,7 @@ jobs:
       - name: Syntax-Check
         run: |
           for f in tag-underground-agitator/game.js tag-underground-agitator/levels.js tag-underground-agitator/resources.js \
-                   friedenskugel-auf-die-fuesse/levels.js friedenskugel-auf-die-fuesse/config.js friedenskugel-auf-die-fuesse/game.js; do
+                   friedenskugel-auf-die-fuesse/levels.js friedenskugel-auf-die-fuesse/config.js friedenskugel-auf-die-fuesse/sounds.js friedenskugel-auf-die-fuesse/game.js; do
             node --check "$f"
           done
 
