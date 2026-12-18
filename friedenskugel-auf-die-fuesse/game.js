@@ -58,6 +58,8 @@
   ARSCHLOCH_IMG.src = ASSET_FILES.arschloch;
   // ============ LEVEL ============
   function makeEnemy(x, ground, sign, peacefulSign) {
+    const p = platforms.find(pl => pl.y === ground);
+    const range = 160;
     return {
       x, y: ground - ENEMY_H,
       w: ENEMY_W, h: ENEMY_H,
@@ -67,8 +69,8 @@
       pacified: false,
       calm: 0,
       walkT: Math.random() * 6,
-      homeL: x - 160,
-      homeR: x + 160,
+      homeL: p ? Math.max(x - range, p.x) : x - range,
+      homeR: p ? Math.min(x + range, p.x + p.w - ENEMY_W) : x + range,
     };
   }
 

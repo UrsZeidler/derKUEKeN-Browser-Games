@@ -101,6 +101,15 @@ test('levels.js definiert valide Level', () => {
   ));
 });
 
+test('jeder Kopfsteher steht auf einer Plattform seines Levels', () => {
+  const g = loadGame();
+  const evalIn = (expr) => vm.runInContext(expr, g.sandbox);
+  assert.ok(evalIn(
+    'LEVELS.every(l => l.enemies.every(e => ' +
+    'l.platforms.some(p => p.y === e.ground && e.x >= p.x && e.x <= p.x + p.w)))'
+  ));
+});
+
 test('Spiel lädt und rendert Frames ohne Fehler (Fallback-Grafik)', () => {
   const g = loadGame();
   assert.doesNotThrow(() => g.step(120));
