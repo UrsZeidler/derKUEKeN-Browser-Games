@@ -31,7 +31,7 @@
 
   const player = { x: 80, y: 0, r: 26, vx: 0, vy: 0, rot: 0, grounded: false, hurt: 0 };
 
-  const ENEMY_W = 44;
+  const ENEMY_W = 62.5;  // Box-Seitenverhältnis = SVG (100:160), Figur wird nicht verzerrt
   const ENEMY_H = 100;   // Kopfsteher sind deutlich höher
 
   // ============ BALL-LOGO ============
@@ -271,7 +271,7 @@
     } else {
       ctx.fillStyle = '#6a3a3b';
       ctx.beginPath();
-      ctx.roundRect(-14, -70, 28, 56, 6);
+      ctx.roundRect(-e.w / 2 + 4, -70, e.w - 8, 56, 6);
       ctx.fill();
       ctx.fillStyle = '#a81818';
       ctx.beginPath();
