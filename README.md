@@ -2,6 +2,8 @@
 
 Sammlung kleiner Browserspiele von [derKUEKeN](https://github.com/UrsZeidler). Jedes Spiel liegt in einem eigenen Unterordner und läuft direkt im Browser – ohne Build-Schritt, ohne Server, nur HTML, CSS und JavaScript.
 
+**Landing Page:** siehe [`index.html`](index.html) im Repo-Root (gedacht für derkueken.de/spiele, im gleichen Stil wie derkueken.de gestaltet).
+
 ## Spiele
 
 | Spiel | Beschreibung |
