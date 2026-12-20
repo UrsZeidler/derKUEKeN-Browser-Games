@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>der KUEKeN spiele — subjektentlastung</title>
+    <meta name="description" content="verantwortung und spiel teilen sich eine eigenschaft: subjektentlastung. die spiele-seite des KUEKeN." />
+    <style>
+/* ============================================
+   basis-stil von derkueken.de (css/style.css + css/main.css), lokal eingebettet
+   ============================================ */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Linux Biolinum O', Arial, Helvetica, sans-serif;
+    background-color: #fcfcfc;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+	margin-bottom: 2em;
+}
+
+.site-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    width: 100%;
+    max-width: 960px;
+}
+
+.site-header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+}
+
+#date-info {
+    font-size: 1rem;
+    color: #555;
+    font-style: italic;
+}
+
+#main {
+	width: 80%;
+	margin: 0 auto;
+	padding-bottom: 4%;
+	font-weight: 300;
+	font-family: Linux Biolinum O;
+	text-align: center;
+}
+
+.btn {
+	background: #39c;
+	border-radius: 4px;
+	color: white;
+	padding: 15px;
+	text-decoration: none;
+}
+
+.link-box {
+    width: 90%;
+    display: flex;
+    margin: 6px;
+    justify-content: space-between;
+}
+
+.link-in-box {
+    margin: 6px;
+    border-radius: 3px;
+    padding: 4px;
+}
+
+.link-in-box:hover {
+    background-color: rgb(246, 245, 244);
+}
+
+/* ============================================
+   ergänzungen für die spiele-seite (dezentes hellgrau wie auf derkueken.de)
+   ============================================ */
+.intro { font-size: 1.1rem; max-width: 46em; margin: 0 auto 1.5em; }
+section { margin: 2.5em 0; text-align: left; }
+section h2 { text-align: center; font-size: 1.5rem; margin-bottom: 1em; }
+ol.steps { max-width: 46em; margin: 0 auto; padding-left: 1.4em; }
+ol.steps li { margin: 0.8em 0; }
+.zitat {
+    max-width: 46em; margin: 1.5em auto; padding: 16px 20px;
+    background: rgb(249, 249, 249); border: 1px solid #e0e0e0; border-left: 3px solid #c1b5b5;
+    border-radius: 0 4px 4px 0;
+}
+.zitat p { font-size: 1.05rem; }
+.zitat .quelle { display: block; margin-top: 8px; font-size: 0.85rem; color: #666; }
+.karte {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    width: 90%; margin: 6px auto; padding: 12px 16px;
+    border: 2px solid #ccc; border-radius: 6px; background: #fff; color: #000;
+    text-decoration: none;
+}
+.karte:hover { border-color: #000; background: #f5f5f5; }
+.karte .info strong { font-size: 1.1rem; }
+.karte .info span { display: block; color: #555; font-size: 0.9rem; }
+.karte .tag { font-size: 0.85rem; color: #777; white-space: nowrap; }
+.karte.bald { opacity: 0.6; border-style: dashed; }
+footer { margin-top: 3em; font-size: 0.9rem; color: #333; text-align: center; }
+footer h2 { font-size: 1.1rem; margin-bottom: 0.6em; }
+footer p { max-width: 52em; margin: 0.6em auto; }
+footer .lizenz { color: #777; margin-top: 1.4em; }
+@media (max-width: 600px) {
+    .site-header h1 { font-size: 1.8rem; }
+    .karte { flex-direction: column; align-items: flex-start; }
+}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>der KUEKeN spiele</h1>
+      <p id="date-info">der KUEKeN — radikal trivial · spiele</p>
+    </header>
+
+    <main id="main">
+      <p class="intro">
+        verantwortung ist subjektentlastung. das spiel auch. denn beide teilen sich eine eigenschaft:
+        in der verantwortung wie im spiel bist du kein profil, das etwas darstellen muss — frei vom
+        zwang, ein subjekt zu sein. hier sammeln wir die spiele des KUEKeN. sie laufen direkt im
+        browser, ohne build, ohne server, ohne tracking.
+      </p>
+      <p style="margin-bottom: 2em;">
+        <a class="btn" href="tag-underground-agitator/">jetzt spielen: TAG – underground agitator</a>
+        &nbsp;
+        <a class="btn" href="#warum">warum ein spiel?</a>
+      </p>
+
+      <section id="warum">
+        <h2>die idee in vier sätzen: subjektentlastung</h2>
+        <ol class="steps">
+          <li><strong>verantwortung ist keine pflicht.</strong> niemand kann dich verantwortlich erklären. du erklärst dich selbst — die eigene deklaration ist die verantwortung. alles andere ist pflicht, und pflicht ist von außen.</li>
+          <li><strong>die subjektentlastung ist die verantwortung selbst.</strong> wer verantwortung für unsere kinder übernimmt, wird teil eines größeren systems, eines ‚sorge-systems'. kein profil, das etwas darstellen muss — ein teil, der seine aufgabe hat. hier endet der zwang, ein profil zu haben.</li>
+          <li><strong>im spiel ist es dasselbe.</strong> mensch-ärger-dich-nicht: in dem moment, in dem du spielst, bist du nur die kleine figur. du hast eine farbe und mehr nicht. keine authentizität, die du darstellen musst, kein profil, das du pflegen musst.</li>
+          <li><strong>verantwortung und spiel teilen sich diese eigenschaft.</strong> beide befreien vom subjekt, vom zwang, ein profil zu sein. deshalb steht der KUEKeN für beides. die spiele sind keine flucht aus der verantwortung — sie sind dieselbe entlastung in spielform.</li>
+        </ol>
+
+        <div class="zitat">
+          <p>„in der verantwortung für unsere kinder finden wir eine ähnliche subjektentlastung wie im ritus oder im spiel. denn sie macht uns zum teil eines größeren systems, eines ‚sorge-systems'.“</p>
+          <span class="quelle">urs zeidler: der KUEKeN – radikal trivial, ISBN 978-3-99501-009-4, s. 21</span>
+        </div>
+
+        <p style="max-width:46em; margin: 1em auto;">
+          der gedanke stammt aus den vorlesungen von byung-chul han: wer sich ritualen hingibt, muss sich selbst
+          ignorieren; rituale erzeugen eine distanz zu sich selbst, eine selbsttranszendenz
+          (vom verschwinden der rituale, ullstein 2019). han beklagt, dass heute alles in produktion
+          kippt: „wir sind alle arbeiter und keine spieler mehr“ (s. 67). wir finden: das lässt sich ändern.
+          der begriff der subjektentlastung wiederum ist hans blumenbergs. han für den gedanken,
+          blumenberg für den begriff — mehr brauchst du fürs zitieren nicht.
+        </p>
+        <p style="max-width:46em; margin: 1em auto;">
+          warum der zwang, ein profil zu haben? hans-georg möller und paul j. d'ambrosio beschreiben
+          die identitätstechnologien: gestern die authentizität — sei dein wahres selbst und zeig es allen.
+          heute die profilizität — sei ein profil, das auf sein publikum optimiert ist. wir stehen mitten
+          im übergang: der authentizitätszwang tritt ab, der profilzwang gibt den neuen ton an
+          (you and your profile, columbia university press 2021). beide zwänge machen dich zum subjekt
+          in dauereinsatz. die subjektentlastung in verantwortung und spiel ist der ausgang aus beiden.
+          und nebenbei: möller zeigt mit dem zhuangzi, dass spielen und vortäuschen der älteste ausweg
+          aus dem identitätszwang überhaupt sind (genuine pretending, 2017). die spiele hier sind die
+          neueste auflage davon.
+        </p>
+      </section>
+
+      <section id="spiele">
+        <h2>die spiele</h2>
+        <div class="karte">
+          <a class="info" href="tag-underground-agitator/" style="color:inherit; text-decoration:none;">
+            <strong>TAG – underground agitator</strong>
+            <span>stealth-browserspiel: symbole an markierte wände sprühen, der polizei entkommen, den ausgang erreichen. 5 level, punkte und rang. statisch gehostet, kein tracking.</span>
+          </a>
+          <span class="tag">browser · sofort · <a href="https://github.com/UrsZeidler/derKUEKeN-Browser-Games/tree/main/tag-underground-agitator">github</a></span>
+        </div>
+        <div class="karte bald">
+          <span class="info">
+            <strong>der agitator für luanti</strong>
+            <span>die offene-welten-version für luanti (früher minetest), erscheint über die contentdb. open source, remixes ausdrücklich erlaubt.</span>
+          </span>
+          <span class="tag">luanti · in arbeit</span>
+        </div>
+      </section>
+
+      <footer>
+        <h2>quellen</h2>
+        <p>
+          urs zeidler: der KUEKeN – radikal trivial. kinder – verantwortung – zukunft.
+          paramon, ISBN 978-3-99501-009-4, dort s. 21 (zitat, CC BY-SA 4.0).<br />
+          byung-chul han: vom verschwinden der rituale. eine topologie der gegenwart.
+          ullstein, berlin 2019, ISBN 978-3-550-05071-8, kap. „zwang der produktion“
+          und „spiel um leben und tod“, s. 67 (zitat).<br />
+          hans blumenberg: begriff der subjektentlastung.<br />
+          hans-georg möller und paul j. d'ambrosio: you and your profile. identity after authenticity.
+          new york: columbia university press 2021, ISBN 978-0-231-19601-7; dies.: genuine pretending.
+          on the philosophy of the zhuangzi. new york 2017, ISBN 978-0-231-18398-7;
+          hans-georg möller: beyond originality. the birth of profilicity from the spirit of postmodernity,
+          in: kritike 16/2 (2022), s. 1–15, open access: kritike.org.
+        </p>
+        <p>
+          mehr vom KUEKeN: <a href="https://derkueken.de/">derkueken.de</a> ·
+          <a href="https://derkueken.de/kueken-memes.html">memes und zitate</a> ·
+          quellcode der spiele: <a href="https://github.com/UrsZeidler/derKUEKeN-Browser-Games">github.com/UrsZeidler/derKUEKeN-Browser-Games</a>
+        </p>
+        <p>
+          alle links auf von uns gehostete dateien ohne tracking-parameter, kein analytics,
+          keine externen schriften.
+        </p>
+        <p class="lizenz">text dieser seite: CC BY-SA 4.0, wie das buch.</p>
+      </footer>
+    </main>
+  </body>
+</html>
